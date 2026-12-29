@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resultado de Compra — Dropzone CL</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { background: #fafafa; }
+    .result-wrap { max-width: 720px; margin: 48px auto; padding: 0 20px; }
+    .result-card { background: #fff; border-radius: 16px; padding: 36px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.05); }
+    .status-pill { display: inline-block; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 14px; }
+    .status-ok { background: #dcfce7; color: #166534; }
+    .status-warn { background: #fef3c7; color: #92400e; }
+    .status-err { background: #fee2e2; color: #991b1b; }
+    .bank-box { background: var(--surface); border-radius: 12px; padding: 18px; margin: 20px 0; font-size: 14px; }
+    .bank-row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .bank-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">DZ</span>
+        <span>DROPZONE <span class="brand-cl">CL</span></span>
+      </a>
+      <a href="/" class="admin-link">Volver a la Tienda</a>
+    </div>
+  </header>
+
+  <main class="result-wrap">
+    <div class="result-card" id="resultContent">
+      <p>Cargando resumen de tu orden...</p>
+    </div>
+  </main>
+
+  <script>
+    const formatCLP = (v) => '$' + Math.round(Number(v) || 0).toLocaleString('es-CL');
+    const params = new URLSearchParams(window.location.search);
+    const orderId = params.get('order');
+    const statusParam = params.get('status');
+
+    async function loadOrder() {
+      const container = document.getElementById('resultContent');
+      if (!orderId) {
+        container.innerHTML = `
+          <span class="status-pill status-err">Transacción Anulada</span>
+          <h1 class="section-title" style="font-size: 32px;">No se completó el pago</h1>
+          <p style="color: var(--muted); margin: 12px 0 24px;">La operación fue cancelada antes de finalizar. Puedes volver a intentarlo desde tu bolsa.</p>
+          <a href="/" class="btn-primary">Volver a Dropzone CL</a>`;
+        return;
+      }
+
+      const res = await fetch('/api/orders/' + encodeURIComponent(orderId));
+      if (!res.ok) {
+        container.innerHTML = `<p>Orden no encontrada.</p><a href="/" class="btn-primary">Volver</a>`;
+        return;
+      }
+      const { order, bankDetails } = await res.json();
+
+      if (order.status === 'PAGADO') {
+        localStorage.removeItem('dz_cart');
+        container.innerHTML = `
+          <span class="status-pill status-ok">Pago Autorizado &bull; Webpay Plus</span>
+          <h1 class="section-title" style="font-size: 34px;">¡Gracias por tu compra, ${order.customer.name}!</h1>
+          <p style="color: var(--muted); margin: 10px 0 22px;">Orden <strong>${order.id}</strong> confirmada. Ya descontamos tus unidades del stock y estamos preparando tu despacho a <strong>${order.customer.comuna}, ${order.customer.region}</strong>.</p>
+          <div class="bank-box">
+            <div class="bank-row"><span>Orden de Compra</span><strong>${order.buyOrder}</strong></div>
+            <div class="bank-row"><span>Código Autorización</span><strong>${order.webpay?.authorizationCode || '-'}</strong></div>
+            <div class="bank-row"><span>Tarjeta</span><strong>•••• ${order.webpay?.cardLast4 || '6623'}</strong></div>
+            <div class="bank-row"><span>Total Pagado</span><strong>${formatCLP(order.totalCLP)}</strong></div>
+          </div>
+          <a href="/" class="btn-primary">Seguir viendo Drops</a>`;
+      } else if (order.status === 'PENDIENTE_TRANSFERENCIA') {
+        container.innerHTML = `
+          <span class="status-pill status-warn">Pendiente de Transferencia</span>
+          <h1 class="section-title" style="font-size: 32px;">Reserva Creada: ${order.id}</h1>
+          <p style="color: var(--muted); margin: 10px 0 16px;">Transfiere el monto exacto para que nuestro equipo apruebe tu pedido y despache tus productos.</p>
+          <div class="bank-box">
+            <div class="bank-row"><span>Banco</span><strong>${bankDetails.bank}</strong></div>
+            <div class="bank-row"><span>Tipo de Cuenta</span><strong>${bankDetails.accountType}</strong></div>
+            <div class="bank-row"><span>Número de Cuenta</span><strong>${bankDetails.accountNumber}</strong></div>
+            <div class="bank-row"><span>Titular</span><strong>${bankDetails.holder}</strong></div>
+            <div class="bank-row"><span>RUT</span><strong>${bankDetails.rut}</strong></div>
+            <div class="bank-row"><span>Email</span><strong>${bankDetails.email}</strong></div>
+            <div class="bank-row"><span>Monto a Transferir</span><strong style="color: var(--accent);">${formatCLP(order.totalCLP)}</strong></div>
+          </div>
+          <form id="receiptForm" style="margin-top: 18px;">
+            <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 6px;">Ingresa tu N° de comprobante o banco de origen</label>
+            <div style="display: flex; gap: 10px;">
+              <input id="receiptInput" required placeholder="Ej: Comprobante #99281 Banco Santander" style="flex: 1; padding: 11px 14px; border: 1px solid var(--border); border-radius: 8px;" />
+              <button type="submit" class="btn-primary">Enviar Comprobante</button>
+            </div>
+            <p id="receiptMsg" style="font-size: 13px; color: var(--success); margin-top: 8px;"></p>
+          </form>
+          <div style="margin-top: 24px;">
+            <a href="/" class="admin-link">Volver a la Tienda</a>
+          </div>`;
+
+        document.getElementById('receiptForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const reference = document.getElementById('receiptInput').value.trim();
+          const r = await fetch('/api/orders/' + encodeURIComponent(order.id) + '/receipt', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ reference })
+          });
+          if (r.ok) {
+            document.getElementById('receiptMsg').textContent = '¡Comprobante registrado! El administrador lo validará a la brevedad.';
+          }
+        });
+      } else {
+        container.innerHTML = `
+          <span class="status-pill status-err">Pago ${order.status}</span>
+          <h1 class="section-title" style="font-size: 32px;">El pago no fue autorizado</h1>
+          <p style="color: var(--muted); margin: 10px 0 22px;">Orden ${order.id} (${statusParam || order.status}). No se realizó ningún cargo.</p>
+          <a href="/" class="btn-primary">Volver a intentar</a>`;
+      }
+    }
+
+    loadOrder();
+  </script>
+</body>
+</html>
