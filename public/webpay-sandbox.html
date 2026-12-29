@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Webpay Plus — Transbank (Modo Integración Local)</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { background: #f3f4f6; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .tbk-box { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 32px; box-shadow: var(--shadow-lg); border-top: 6px solid #6b1d5c; }
+    .tbk-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .tbk-logo { font-weight: 800; font-size: 22px; color: #6b1d5c; letter-spacing: -0.02em; }
+    .tbk-badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+    .tbk-card-info { background: #f9fafb; border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin: 16px 0; font-size: 13px; }
+    .tbk-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
+    .btn-tbk { background: #6b1d5c; color: #fff; padding: 13px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+    .btn-tbk:hover { background: #521446; }
+    .btn-cancel { background: #f3f4f6; color: #111; padding: 12px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="tbk-box">
+    <div class="tbk-header">
+      <div class="tbk-logo">Webpay<span style="font-weight: 400;">Plus</span></div>
+      <span class="tbk-badge">SANDBOX LOCAL</span>
+    </div>
+    <p style="font-size: 14px; color: var(--muted);">
+      Comercio: <strong>Dropzone CL Importaciones SpA</strong><br />
+      Estás en la pasarela de pruebas local (Transbank Integración). En producción con internet, este paso ocurre en <code>webpay3g.transbank.cl</code>.
+    </p>
+    <div class="tbk-card-info">
+      <div><strong>Tarjeta de Prueba:</strong> •••• •••• •••• 6623 (Redcompra / Crédito)</div>
+      <div style="margin-top: 4px; word-break: break-all;"><strong>Token WS:</strong> <span id="tokenDisplay">-</span></div>
+    </div>
+
+    <form method="POST" action="/api/webpay/return" class="tbk-actions" id="sandboxForm">
+      <input type="hidden" name="token_ws" id="tokenInput" />
+      <input type="hidden" name="sandboxAction" id="actionInput" value="approve" />
+      <button type="submit" class="btn-tbk">Autorizar Pago (Simular Aprobación)</button>
+      <button type="button" class="btn-cancel" id="rejectBtn">Rechazar / Anular Transacción</button>
+    </form>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    // In POST redirect fallback, token may be passed via query or form
+    const token = params.get('token_ws') || sessionStorage.getItem('tbk_last_token') || 'tbk_sim_demo';
+    document.getElementById('tokenDisplay').textContent = token;
+    document.getElementById('tokenInput').value = token;
+
+    document.getElementById('rejectBtn').addEventListener('click', () => {
+      document.getElementById('actionInput').value = 'reject';
+      document.getElementById('sandboxForm').submit();
+    });
+  </script>
+</body>
+</html>
