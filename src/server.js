@@ -151,7 +151,7 @@ function serveStaticFile(res, filePath) {
   fs.createReadStream(filePath).pipe(res);
 }
 
-const server = http.createServer(async (req, res) => {
+export default async function handleRequest(req, res) {
   try {
     const parsedUrl = new URL(req.url, getBaseUrl(req));
     const pathname = parsedUrl.pathname;
@@ -466,10 +466,13 @@ const server = http.createServer(async (req, res) => {
     console.error('Server error:', err);
     sendJson(res, 500, { error: err.message || 'Error interno del servidor' });
   }
-});
+}
 
-server.listen(PORT, '0.0.0.0', () => {
-  const tbk = getTransbankConfig();
-  console.log(`Dropzone CL corriendo en http://localhost:${PORT}`);
-  console.log(`Transbank Webpay Plus modo: ${tbk.environment.toUpperCase()} (${tbk.commerceCode})`);
-});
+if (!process.env.VERCEL) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, '0.0.0.0', () => {
+    const tbk = getTransbankConfig();
+    console.log(`Dropzone CL corriendo en http://localhost:${PORT}`);
+    console.log(`Transbank Webpay Plus modo: ${tbk.environment.toUpperCase()} (${tbk.commerceCode})`);
+  });
+}
