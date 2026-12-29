@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#EFEFEF"/>
+    </radialGradient>
+    <filter id="sockShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Background -->
+  <rect width="800" height="800" fill="#F5F5F5"/>
+  <rect width="800" height="800" fill="url(#studioGlow)"/>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="656" rx="220" ry="20" fill="#000000" fill-opacity="0.08"/>
+
+  <!-- Back Sock (Obsidian Black) -->
+  <g transform="translate(150, 20)" filter="url(#sockShadow)">
+    <path d="M 330 170 L 420 170 L 420 435 C 420 468, 442 486, 488 504 C 516 515, 526 544, 512 566 C 498 586, 462 586, 412 568 C 350 546, 330 508, 330 455 Z"
+          fill="#18181B" stroke="#09090B" stroke-width="1.5"/>
+    <!-- Ribbed Cuff Stripes -->
+    <rect x="330" y="192" width="90" height="9" fill="#E4E4E7"/>
+    <rect x="330" y="210" width="90" height="9" fill="#E4E4E7"/>
+    <text x="375" y="268" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#F4F4F5">DZ</text>
+  </g>
+
+  <!-- Middle Sock (Heather Charcoal) -->
+  <g transform="translate(30, 36)" filter="url(#sockShadow)">
+    <path d="M 330 170 L 420 170 L 420 435 C 420 468, 442 486, 488 504 C 516 515, 526 544, 512 566 C 498 586, 462 586, 412 568 C 350 546, 330 508, 330 455 Z"
+          fill="#52525B" stroke="#3F3F46" stroke-width="1.5"/>
+    <rect x="330" y="192" width="90" height="9" fill="#18181B"/>
+    <rect x="330" y="210" width="90" height="9" fill="#18181B"/>
+    <text x="375" y="268" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#FAFAFA">DZ</text>
+  </g>
+
+  <!-- Front Sock (Vintage Cream / Bone) -->
+  <g transform="translate(-90, 52)" filter="url(#sockShadow)">
+    <path d="M 330 170 L 420 170 L 420 435 C 420 468, 442 486, 488 504 C 516 515, 526 544, 512 566 C 498 586, 462 586, 412 568 C 350 546, 330 508, 330 455 Z"
+          fill="#EAE6DF" stroke="#D4CFC5" stroke-width="1.5"/>
+    <!-- Heel & Toe Accent -->
+    <path d="M 331 446 C 344 452, 360 472, 355 504 C 338 492, 331 472, 331 446 Z" fill="#D6D1C7"/>
+    <path d="M 488 504 C 516 515, 526 544, 512 566 C 503 578, 484 582, 462 579 C 474 552, 476 525, 488 504 Z" fill="#D6D1C7"/>
+    <!-- Ribbed Cuff Stripes -->
+    <rect x="330" y="192" width="90" height="9" fill="#18181B"/>
+    <rect x="330" y="210" width="90" height="9" fill="#18181B"/>
+    <text x="375" y="268" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="800" letter-spacing="1.5" fill="#18181B">DZ</text>
+  </g>
+</svg>
