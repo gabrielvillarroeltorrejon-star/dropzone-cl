@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrativo — Dropzone CL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body { background: #f6f6f7; }
+    .admin-wrap { max-width: 1360px; margin: 0 auto; padding: 28px 24px 80px; }
+    .login-card { max-width: 400px; margin: 80px auto; background: #fff; padding: 32px; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 12px 30px rgba(0,0,0,0.06); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+    .kpi-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-value { font-family: var(--font-display); font-size: 36px; font-weight: 800; margin-top: 6px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .panel-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .panel-toolbar { padding: 18px 22px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+    .table-scroll { overflow-x: auto; }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .admin-table th, .admin-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    .admin-table th { background: #fafafa; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .badge-info { background: #e0f2fe; color: #075985; }
+    .badge-err { background: #fee2e2; color: #991b1b; }
+    .badge-muted { background: var(--surface); color: var(--muted); }
+    .stock-matrix { display: flex; flex-wrap: wrap; gap: 8px; }
+    .stock-cell { display: flex; flex-direction: column; gap: 3px; background: var(--surface); padding: 6px 8px; border-radius: 8px; min-width: 72px; }
+    .stock-cell span { font-size: 11px; font-weight: 700; }
+    .stock-cell input { width: 58px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-size: 12px; font-weight: 600; }
+    .btn-sm { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: #fff; white-space: nowrap; }
+    .btn-sm:hover { border-color: var(--ink); background: var(--surface); }
+    .btn-sm.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-sm.dark:hover { background: #2b2b2b; }
+    .btn-sm.danger { color: var(--danger); border-color: #fecaca; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">DZ</span>
+        <span>DROPZONE <span class="brand-cl">CL</span> <span style="font-size: 14px; font-family: var(--font-sans); color: var(--muted); font-weight: 600;">ADMIN</span></span>
+      </a>
+      <div class="header-actions">
+        <a href="/" class="admin-link">Ver Tienda</a>
+        <button id="logoutBtn" class="admin-link" style="display: none;">Cerrar Sesión</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-wrap">
+    <!-- Login Gate -->
+    <section id="loginView" class="login-card" style="display: none;">
+      <h1 class="section-title" style="font-size: 30px;">Acceso Admin</h1>
+      <p class="section-sub" style="margin-bottom: 18px;">Gestiona ventas, aprobaciones de transferencia, stock por talla y drops publicados.</p>
+      <form id="loginForm">
+        <div class="form-field">
+          <label for="adminPass">Contraseña de administrador</label>
+          <input id="adminPass" type="password" required placeholder="Ingresa tu clave" />
+        </div>
+        <p style="font-size: 12px; color: var(--muted); margin-top: 8px;">Clave demo por defecto: <code>dropzone2026</code></p>
+        <p id="loginError" style="font-size: 12px; color: var(--danger); margin-top: 8px;"></p>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 16px;">Ingresar al Panel</button>
+      </form>
+    </section>
+
+    <!-- Dashboard -->
+    <section id="dashboardView" style="display: none;">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="admin-tabs">
+        <button class="pill-btn active" data-tab="orders">Ventas y Pedidos</button>
+        <button class="pill-btn" data-tab="products">Artículos y Stock</button>
+        <button class="pill-btn" data-tab="config">Transbank &amp; Pagos</button>
+      </div>
+
+      <!-- Tab: Orders -->
+      <div id="tab-orders" class="panel-box">
+        <div class="panel-toolbar">
+          <div>
+            <h2 style="font-size: 18px; font-weight: 700;">Gestión de Ventas y Despachos</h2>
+            <p style="font-size: 12px; color: var(--muted);">Aprueba transferencias para descontar stock y registra códigos de seguimiento.</p>
+          </div>
+          <select id="orderStatusFilter" class="select-control">
+            <option value="ALL">Todos los estados</option>
+            <option value="PENDIENTE_TRANSFERENCIA">Pendiente Transferencia</option>
+            <option value="PAGADO">Pagado (Por despachar)</option>
+            <option value="ENVIADO">Enviado</option>
+            <option value="ENTREGADO">Entregado</option>
+            <option value="ANULADO">Anulado</option>
+          </select>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Orden</th>
+                <th>Cliente &amp; Despacho</th>
+                <th>Productos</th>
+                <th>Pago</th>
+                <th>Total</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Products -->
+      <div id="tab-products" class="panel-box" style="display: none;">
+        <div class="panel-toolbar">
+          <div>
+            <h2 style="font-size: 18px; font-weight: 700;">Catálogo USA &amp; Control de Stock</h2>
+            <p style="font-size: 12px; color: var(--muted);">Edita stock por talla (CL/EU/CM o S/M/L/XL), pausa artículos o publica nuevos drops.</p>
+          </div>
+          <button class="btn-primary" id="openNewProductBtn">+ Publicar Nuevo Artículo</button>
+        </div>
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Artículo</th>
+                <th>Categoría</th>
+                <th>Precio CLP</th>
+                <th>Estado</th>
+                <th>Stock por Talla</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="productsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab: Config -->
+      <div id="tab-config" class="panel-box" style="display: none; padding: 24px;">
+        <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 12px;">Configuración de Pasarelas Chile</h2>
+        <div id="configDetails" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- New Product Modal -->
+  <div class="modal-backdrop" id="productModal">
+    <div class="modal-card" style="max-width: 680px; padding: 28px;">
+      <button class="modal-close" id="closeProductModalBtn">&times;</button>
+      <h3 class="section-title" style="font-size: 28px;">Publicar Artículo USA</h3>
+      <form id="newProductForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Nombre del producto</label>
+            <input id="prodName" required placeholder="Ej: Air Force 1 Low 'Triple White'" />
+          </div>
+          <div class="form-field">
+            <label>Marca</label>
+            <input id="prodBrand" required placeholder="Ej: Nike Sportswear USA" />
+          </div>
+          <div class="form-field">
+            <label>Categoría</label>
+            <select id="prodCategory">
+              <option value="Zapatillas">Zapatillas (Tallas CL/EU/CM)</option>
+              <option value="Ropa">Ropa (Tallas S/M/L/XL USA)</option>
+              <option value="Accesorios">Accesorios (Talla Única USA)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label>Origen USA</label>
+            <input id="prodOrigin" value="Los Angeles, USA" />
+          </div>
+          <div class="form-field">
+            <label>Precio CLP</label>
+            <input id="prodPrice" type="number" required placeholder="129990" />
+          </div>
+          <div class="form-field">
+            <label>Etiqueta (opcional)</label>
+            <input id="prodBadge" placeholder="NUEVO DROP / LIMITED USA" />
+          </div>
+          <div class="form-field full">
+            <label>Imagen del catálogo</label>
+            <select id="prodImage">
+              <option value="/images/sneaker-high-red.jpg">Zapatilla High-Top Roja/Negra</option>
+              <option value="/images/sneaker-low-panda.jpg">Zapatilla Low-Top Blanca/Negra</option>
+              <option value="/images/sneaker-runner-volt.jpg">Zapatilla Runner Carbon Volt</option>
+              <option value="/images/hoodie-black.jpg">Hoodie Oversize Washed Carbon</option>
+              <option value="/images/tee-cream.jpg">Polera Heavyweight Cream</option>
+              <option value="/images/acc-crossbody.svg">Bolso Utility Crossbody</option>
+              <option value="/images/acc-beanie.svg">Gorro Heavyweight Beanie</option>
+              <option value="/images/acc-cap.svg">Jockey Ripstop 6-Panel</option>
+              <option value="/images/acc-socks.svg">Calcetines Crew Socks 3-Pack</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Descripción</label>
+            <textarea id="prodDesc" rows="2" placeholder="Detalles de importación, materiales y calce..."></textarea>
+          </div>
+          <div class="form-field full">
+            <label>Stock inicial por talla (unidades)</label>
+            <input id="prodInitialStock" type="number" min="0" value="4" />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; margin-top: 18px;">Publicar en Dropzone CL</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>
