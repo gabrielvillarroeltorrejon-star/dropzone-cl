@@ -2,8 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
-const STORE_PATH = path.join(DATA_DIR, 'store.json');
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const SEED_PATH = path.resolve(process.cwd(), 'data', 'store.json');
+const DATA_DIR = IS_VERCEL ? '/tmp' : path.resolve(process.cwd(), 'data');
+const STORE_PATH = IS_VERCEL ? '/tmp/dropzone-store.json' : path.join(DATA_DIR, 'store.json');
 
 export const SNEAKER_SIZE_GUIDE = [
   { key: 'CL40', cl: '40 CL', eu: '41 EU', cm: '26.0 CM', us: '8 US' },
@@ -388,8 +390,12 @@ function ensureStore() {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
   if (!fs.existsSync(STORE_PATH)) {
-    const seed = createSeedData();
-    fs.writeFileSync(STORE_PATH, JSON.stringify(seed, null, 2), 'utf8');
+    if (IS_VERCEL && fs.existsSync(SEED_PATH)) {
+      fs.copyFileSync(SEED_PATH, STORE_PATH);
+    } else {
+      const seed = createSeedData();
+      fs.writeFileSync(STORE_PATH, JSON.stringify(seed, null, 2), 'utf8');
+    }
   }
 }
 
