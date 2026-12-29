@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="studioGlow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#FAFAFA"/>
+      <stop offset="100%" stop-color="#EFEFEF"/>
+    </radialGradient>
+    <linearGradient id="bagBody" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#27272A"/>
+      <stop offset="100%" stop-color="#141416"/>
+    </linearGradient>
+    <linearGradient id="bagPocket" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#323236"/>
+      <stop offset="100%" stop-color="#1C1C1F"/>
+    </linearGradient>
+    <pattern id="ripstop" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M 12 0 L 0 0 0 12" fill="none" stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="0.8"/>
+    </pattern>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#000000" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <!-- Studio Background -->
+  <rect width="800" height="800" fill="#F5F5F5"/>
+  <rect width="800" height="800" fill="url(#studioGlow)"/>
+
+  <!-- Ground Shadow -->
+  <ellipse cx="400" cy="655" rx="195" ry="22" fill="#000000" fill-opacity="0.09"/>
+
+  <!-- Crossbody Strap (Back Arc) -->
+  <path d="M 225 320 C 175 160, 290 95, 400 95 C 510 95, 625 160, 575 320"
+        fill="none" stroke="#18181B" stroke-width="28" stroke-linecap="round"/>
+  <path d="M 225 320 C 175 160, 290 95, 400 95 C 510 95, 625 160, 575 320"
+        fill="none" stroke="#3F3F46" stroke-width="2" stroke-dasharray="6 4" stroke-opacity="0.5"/>
+
+  <!-- Anodized Strap Buckle -->
+  <g transform="translate(232, 165) rotate(-32)">
+    <rect x="-18" y="-12" width="36" height="24" rx="4" fill="#09090B" stroke="#52525B" stroke-width="2"/>
+    <rect x="-6" y="-8" width="12" height="16" rx="2" fill="#27272A"/>
+  </g>
+
+  <!-- Side D-Rings / Webbing Loops -->
+  <rect x="212" y="308" width="24" height="36" rx="4" fill="#18181B"/>
+  <rect x="564" y="308" width="24" height="36" rx="4" fill="#18181B"/>
+
+  <!-- Main Bag Silhouette -->
+  <g filter="url(#softShadow)">
+    <rect x="228" y="275" width="344" height="350" rx="28" fill="url(#bagBody)"/>
+    <rect x="228" y="275" width="344" height="350" rx="28" fill="url(#ripstop)"/>
+    <rect x="234" y="281" width="332" height="338" rx="23" fill="none" stroke="#52525B" stroke-width="1.2" stroke-dasharray="5 4" stroke-opacity="0.55"/>
+  </g>
+
+  <!-- Top Zipper Track & Pull -->
+  <line x1="262" y1="292" x2="538" y2="292" stroke="#09090B" stroke-width="6" stroke-linecap="round"/>
+  <line x1="265" y1="292" x2="535" y2="292" stroke="#71717A" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <g transform="translate(505, 292)">
+    <rect x="-6" y="-5" width="12" height="10" rx="2" fill="#D4D4D8"/>
+    <path d="M 0 5 L 8 28" stroke="#E4E4E7" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="9" cy="31" r="4" fill="#FF3B30"/>
+  </g>
+
+  <!-- Front Utility Pocket -->
+  <rect x="260" y="370" width="280" height="215" rx="18" fill="url(#bagPocket)" stroke="#3F3F46" stroke-width="1.5"/>
+  <rect x="260" y="370" width="280" height="215" rx="18" fill="url(#ripstop)"/>
+
+  <!-- Pocket Zipper -->
+  <line x1="278" y1="398" x2="522" y2="398" stroke="#09090B" stroke-width="5" stroke-linecap="round"/>
+  <line x1="280" y1="398" x2="520" y2="398" stroke="#71717A" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <g transform="translate(310, 398)">
+    <rect x="-5" y="-4" width="10" height="8" rx="2" fill="#A1A1AA"/>
+    <path d="M 0 4 L -5 22" stroke="#D4D4D8" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- MOLLE / Tactical Daisy Chain Webbing -->
+  <rect x="282" y="452" width="236" height="18" rx="3" fill="#18181B"/>
+  <line x1="340" y1="452" x2="340" y2="470" stroke="#52525B" stroke-width="2"/>
+  <line x1="400" y1="452" x2="400" y2="470" stroke="#52525B" stroke-width="2"/>
+  <line x1="460" y1="452" x2="460" y2="470" stroke="#52525B" stroke-width="2"/>
+
+  <!-- Woven Brand Patch -->
+  <g transform="translate(446, 514)">
+    <rect x="0" y="0" width="74" height="32" rx="3" fill="#09090B" stroke="#52525B" stroke-width="1"/>
+    <text x="37" y="14" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.4" fill="#F4F4F5">DROPZONE</text>
+    <text x="37" y="25" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="6.5" font-weight="600" letter-spacing="1.2" fill="#A1A1AA">USA SPEC</text>
+  </g>
+</svg>
