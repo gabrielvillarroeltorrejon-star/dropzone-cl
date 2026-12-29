@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dropzone CL — Streetwear &amp; Zapatillas Importadas de USA a Chile</title>
+  <meta name="description" content="Dropzone CL: zapatillas y ropa streetwear 100% original importada de USA a Chile. Tallas CL, EU y CM. Paga con Transbank Webpay Plus o Transferencia." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="promo-bar">
+    ENVÍOS A TODO CHILE &bull; <span>100% ORIGINAL IMPORTADO DE USA</span> &bull; ENVÍO GRATIS SOBRE $150.000
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="Dropzone CL Inicio">
+        <span class="brand-mark">DZ</span>
+        <span>DROPZONE <span class="brand-cl">CL</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Categorías principales">
+        <button class="nav-btn active" data-cat="ALL">Todo</button>
+        <button class="nav-btn" data-cat="Zapatillas">Zapatillas</button>
+        <button class="nav-btn" data-cat="Ropa">Ropa USA</button>
+        <button class="nav-btn" data-cat="Accesorios">Accesorios</button>
+        <button class="nav-btn" id="openSizeGuideBtn">Guía CL / EU / CM</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Buscar Jordan, Hoodie, Dunk..." />
+        </div>
+        <a href="/admin" class="admin-link">Panel Admin</a>
+        <button class="cart-trigger" id="openCartBtn">
+          <span>Bolsa</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="/images/hero-streetwear.jpg" alt="Dropzone CL Streetwear USA" class="hero-img" />
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="hero-kicker">DROP #04 &bull; LOS ANGELES &amp; NYC A SANTIAGO</div>
+        <h1>TRAÍDO DE USA.<br />LISTO PARA LA CALLE.</h1>
+        <p>
+          Pares exclusivos y streetwear heavyweight seleccionados en Estados Unidos. Tallas reales en CL, EU y CM con despacho express a todo Chile.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#catalogo" class="btn-white">VER ÚLTIMOS DROPS</a>
+          <button class="btn-outline-light" id="heroSizeGuideBtn">Ver Equivalencias CL / EU / CM</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Beneficios">
+      <div class="trust-inner">
+        <div class="trust-item">
+          <div>
+            <strong>100% Original USA</strong>
+            <span>Importación directa verificada</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div>
+            <strong>Tallas CL / EU / CM</strong>
+            <span>Equivalencia exacta en cada par</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div>
+            <strong>Transbank Webpay Plus</strong>
+            <span>Débito, Crédito y Transferencia</span>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div>
+            <strong>Despacho a todo Chile</strong>
+            <span>Gratis en compras desde $150.000</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogo">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Últimos Drops USA</h2>
+          <p class="section-sub">Stock real disponible en Chile para entrega inmediata.</p>
+        </div>
+      </div>
+
+      <div class="filters-bar">
+        <div class="filter-pills" id="categoryPills">
+          <button class="pill-btn active" data-cat="ALL">Todos</button>
+          <button class="pill-btn" data-cat="Zapatillas">Zapatillas</button>
+          <button class="pill-btn" data-cat="Ropa">Ropa</button>
+          <button class="pill-btn" data-cat="Accesorios">Accesorios</button>
+        </div>
+
+        <div class="filter-controls">
+          <select id="sizeFilter" class="select-control" aria-label="Filtrar por talla">
+            <option value="ALL">Todas las tallas</option>
+            <option value="CL40">40 CL / 41 EU / 26 CM</option>
+            <option value="CL41">41 CL / 42 EU / 27 CM</option>
+            <option value="CL42">42 CL / 43 EU / 27.5 CM</option>
+            <option value="CL43">43 CL / 44 EU / 28 CM</option>
+            <option value="CL44">44 CL / 45 EU / 29 CM</option>
+            <option value="S">Ropa S (USA)</option>
+            <option value="M">Ropa M (USA)</option>
+            <option value="L">Ropa L (USA)</option>
+            <option value="XL">Ropa XL (USA)</option>
+            <option value="UNICA">Accesorios (Talla Única)</option>
+          </select>
+
+          <select id="sortSelect" class="select-control" aria-label="Ordenar productos">
+            <option value="featured">Destacados</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="accessories-editorial" id="accesorios-destacados" aria-label="Accesorios USA">
+      <div class="accessories-inner">
+        <div class="accessories-header">
+          <div>
+            <div class="accessories-kicker">CAPS &bull; CROSSBODY &bull; ESENCIALES USA</div>
+            <h2 class="accessories-title">ACCESORIOS USA</h2>
+            <p class="accessories-sub">
+              Complementa tu rotación con gorras, bolsos técnicos y calcetería heavyweight importada de Estados Unidos. Talla Única con despacho inmediato en Chile.
+            </p>
+          </div>
+          <div class="accessories-actions">
+            <button type="button" class="btn-volt" id="viewAccessoriesBtn">Ver Accesorios</button>
+            <a href="#catalogo" class="btn-outline-light" id="accessoriesAllBtn">Ver Todo el Catálogo</a>
+          </div>
+        </div>
+
+        <div class="accessories-grid" id="accessoriesShowcaseGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-col">
+        <div class="brand" style="color: #fff; margin-bottom: 12px;">
+          <span class="brand-mark" style="background: #fff; color: #111;">DZ</span>
+          <span>DROPZONE <span class="brand-cl">CL</span></span>
+        </div>
+        <p>Tienda chilena de streetwear y zapatillas importadas directamente desde Estados Unidos.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Categorías</h4>
+        <ul>
+          <li>Zapatillas High &amp; Low</li>
+          <li>Hoodies Heavyweight</li>
+          <li>Poleras Boxy USA</li>
+          <li>Accesorios Talla Única</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Pagos Seguros</h4>
+        <ul>
+          <li>Transbank Webpay Plus</li>
+          <li>Transferencia Bancaria</li>
+          <li>Despacho Chilexpress / Starken</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Administración</h4>
+        <ul>
+          <li><a href="/admin">Ingresar al Panel Admin</a></li>
+          <li>pagos@dropzone.cl</li>
+          <li>Santiago, Chile</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Dropzone CL. Todos los derechos reservados.</span>
+      <span>Precios en CLP (IVA incluido)</span>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="pdpModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closePdpBtn" aria-label="Cerrar">&times;</button>
+      <div class="pdp-grid" id="pdpContent"></div>
+    </div>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-backdrop" id="sizeGuideModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width: 680px; padding: 32px;">
+      <button class="modal-close" id="closeSizeGuideBtn" aria-label="Cerrar">&times;</button>
+      <h3 class="section-title" style="font-size: 28px; margin-bottom: 6px;">Guía de Tallas Dropzone CL</h3>
+      <p class="section-sub" style="margin-bottom: 18px;">Equivalencias oficiales para calzado importado de USA (CL / EU / CM) y ropa oversize.</p>
+      <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em;">Zapatillas</h4>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Talla Chile (CL)</th>
+            <th>Talla Europa (EU)</th>
+            <th>Centímetros (CM)</th>
+            <th>USA (US)</th>
+          </tr>
+        </thead>
+        <tbody id="sneakerGuideBody"></tbody>
+      </table>
+      <h4 style="font-size: 13px; text-transform: uppercase; letter-spacing: 0.05em; margin-top: 22px;">Ropa Streetwear (Calce USA)</h4>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>Talla</th>
+            <th>Referencia</th>
+            <th>Medidas aproximadas</th>
+          </tr>
+        </thead>
+        <tbody id="apparelGuideBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3>Tu Bolsa</h3>
+        <button class="modal-close" style="position: static;" id="closeCartBtn" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="drawer-body" id="cartItemsContainer"></div>
+      <div class="drawer-footer">
+        <div class="summary-line">
+          <span>Subtotal</span>
+          <strong id="cartSubtotal">$0</strong>
+        </div>
+        <div class="summary-line">
+          <span>Envío estimado</span>
+          <span id="cartShippingHint">Calculado al finalizar</span>
+        </div>
+        <div class="summary-line total">
+          <span>Total</span>
+          <span id="cartTotal">$0</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; margin-top: 14px;" id="goToCheckoutBtn">
+          Ir a Pagar (Webpay / Transferencia)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true">
+    <div class="modal-card checkout-card">
+      <button class="modal-close" id="closeCheckoutBtn" aria-label="Cerrar">&times;</button>
+      <h3 class="section-title" style="font-size: 30px;">Finalizar Compra</h3>
+      <p class="section-sub">Despacho asegurado a todo Chile desde nuestra bodega en Santiago.</p>
+
+      <form id="checkoutForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="custName">Nombre completo</label>
+            <input id="custName" required placeholder="Ej: Matías Valdivia" />
+          </div>
+          <div class="form-field">
+            <label for="custRut">RUT</label>
+            <input id="custRut" required placeholder="Ej: 19.482.110-4" />
+          </div>
+          <div class="form-field">
+            <label for="custEmail">Correo electrónico</label>
+            <input id="custEmail" type="email" required placeholder="tu@correo.cl" />
+          </div>
+          <div class="form-field">
+            <label for="custPhone">Teléfono / WhatsApp</label>
+            <input id="custPhone" required placeholder="+56 9 1234 5678" />
+          </div>
+          <div class="form-field">
+            <label for="custRegion">Región</label>
+            <select id="custRegion" required>
+              <option value="Región Metropolitana">Región Metropolitana ($3.990)</option>
+              <option value="Valparaíso">Valparaíso ($5.990)</option>
+              <option value="Biobío">Biobío ($5.990)</option>
+              <option value="Antofagasta">Antofagasta ($5.990)</option>
+              <option value="Araucanía">La Araucanía ($5.990)</option>
+              <option value="Los Lagos">Los Lagos ($5.990)</option>
+              <option value="Otra Región">Otra Región de Chile ($5.990)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="custComuna">Comuna</label>
+            <input id="custComuna" required placeholder="Ej: Providencia" />
+          </div>
+          <div class="form-field full">
+            <label for="custAddress">Dirección y Depto/Casa</label>
+            <input id="custAddress" required placeholder="Av. Nueva Providencia 1881, Depto 604" />
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <label style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);">
+            Método de Pago
+          </label>
+          <div class="payment-options">
+            <button type="button" class="pay-option selected" data-method="WEBPAY_PLUS">
+              <strong>Transbank Webpay Plus</strong>
+              <span>Tarjetas de Crédito, Débito Redcompra y Prepago</span>
+            </button>
+            <button type="button" class="pay-option" data-method="TRANSFERENCIA">
+              <strong>Transferencia Bancaria</strong>
+              <span>Banco de Chile &bull; Confirmación rápida</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="background: var(--surface); padding: 14px 16px; border-radius: 10px; margin-bottom: 18px;">
+          <div class="summary-line"><span>Subtotal productos</span><strong id="chkSubtotal">$0</strong></div>
+          <div class="summary-line"><span>Envío</span><strong id="chkShipping">$0</strong></div>
+          <div class="summary-line total"><span>Total a pagar</span><strong id="chkTotal">$0</strong></div>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%;" id="submitOrderBtn">
+          Pagar con Webpay Plus
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
