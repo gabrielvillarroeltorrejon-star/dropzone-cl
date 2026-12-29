@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: dropzone-cl
+    runtime: node
+    plan: free
+    buildCommand: "echo 'Zero-dependency Node.js app ready'"
+    startCommand: "npm start"
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ADMIN_PASSWORD
+        value: "dropzone2026"
+      - key: TRANSBANK_ENV
+        value: "integration"
+      - key: TRANSBANK_COMMERCE_CODE
+        value: "597055555532"
+      - key: TRANSBANK_API_KEY
+        value: "579B532A7440BB0C9079DED94D31EA1615BACEB56610332264630D42D0A36B1C"
